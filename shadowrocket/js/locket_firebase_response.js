@@ -5548,21 +5548,27 @@ var customPhotoboothFilters = [
    {
   "id": "group_frames",
   "title": "Khung Chụp Ảnh",
+  "type": "frame",
   "filters": [
     {
       "id": "khung_pong_pon",
+      "type": "frame",
+      "filterType": "static",
+      "isStatic": true,
+      "is_static": true,
       "name": "PONG PON",
       "title": "PONG PON",
       "iconUrl": "https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/assets/frames/frame_pong_pon.png",
       "imageUrl": "https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/assets/frames/frame_pong_pon.png",
       "overlayImageUrl": "https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/assets/frames/frame_pong_pon.png",
+      "overlay_url": "https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/assets/frames/frame_pong_pon.png",
       "isGold": false,
       "is_gold": false,
       "requiresGold": false,
       "requires_gold": false
     }
   ]
-   },{
+}
         "filter_ids": [
             "frame_berry_days",
             "frame_happy_snap",
