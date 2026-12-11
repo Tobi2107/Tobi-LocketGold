@@ -6,7 +6,7 @@
 // ============================================================
 
 (function () {
-    const WORKER_HOST = "https://locket-vip.mhiep20077.workers.dev";
+    const WORKER_HOST = "https://locketgold.giahungltv07.workers.dev/";
 
     // 1. CHIỀU REQUEST: Điều hướng an toàn qua Worker bảo mật
     // Bắt buộc dùng Secret Key Locket_YouTube để Worker Cloudflare ủy quyền xử lý thành công (trả 200 OK thay vì 403)
@@ -16,8 +16,8 @@
 
             const targetUrl = `${WORKER_HOST}/generateFilteredImage?module=Locket_YouTube`;
             let headers = Object.assign({}, ($request && $request.headers) || {});
-            headers["Host"] = "locket-vip.mhiep20077.workers.dev";
-            headers["host"] = "locket-vip.mhiep20077.workers.dev";
+            headers["Host"] = "locketgold.giahungltv07.workers.dev/";
+            headers["host"] = "locketgold.giahungltv07.workers.dev/";
             headers["X-Module-Origin"] = "Locket_YouTube";
 
             return $done({
