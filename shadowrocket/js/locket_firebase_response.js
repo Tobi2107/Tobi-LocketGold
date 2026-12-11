@@ -5545,24 +5545,24 @@ var customPhotoboothFilters = [
 ];
 
     var customFilterGroups = [
+   {
+  "id": "group_frames",
+  "title": "Khung Chụp Ảnh",
+  "filters": [
     {
-        "id": "group_photobooth",
-        "title": {
-            "en": "Photobooth 📸",
-            "vi": "Photobooth 📸"
-        },
-        "filterIds": [
-            "frame_berry_days",
-            "frame_happy_snap",
-            "frame_sky_diary",
-            "photobooth_4cut",
-            "photobooth_cute",
-            "pb_holo_4cut",
-            "pb_scrapbook_ripped_4cut",
-            "pb_ripped_paper_4cut",
-            "pb_denim_ripped_2x2",
-            "frame_classic_pb"
-        ],
+      "id": "khung_pong_pon",
+      "name": "PONG PON",
+      "title": "PONG PON",
+      "iconUrl": "https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/assets/frames/frame_pong_pon.png",
+      "imageUrl": "https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/assets/frames/frame_pong_pon.png",
+      "overlayImageUrl": "https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/assets/frames/frame_pong_pon.png",
+      "isGold": false,
+      "is_gold": false,
+      "requiresGold": false,
+      "requires_gold": false
+    }
+  ]
+   },{
         "filter_ids": [
             "frame_berry_days",
             "frame_happy_snap",
