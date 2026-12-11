@@ -46,8 +46,8 @@ locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googlea
 locket_api = type=http-response, pattern=^https?:\/\/api\.locketcamera\.com\/.+, script-path=https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/js/locket_filter_response.js?v=20261211_02, requires-body=true, max-size=-1, timeout=60
 
 # --- 4. PHOTOBOOTH & AI FILTER ENGINE ---
-locket_pb_req = type=http-request, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage, script-path=https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/js/locket_photobooth.js?v=20261211_02, requires-body=true, max-size=-1, timeout=60
-locket_pb_res = type=http-response, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage, script-path=https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/js/locket_photobooth.js?v=20261211_02, requires-body=true, max-size=-1, timeout=60
+locket_pb_req = type=http-request, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage, script-path=https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/js/locket_photobooth.js??v=20261211_05, requires-body=true, max-size=-1, timeout=60
+locket_pb_res = type=http-response, pattern=^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage, script-path=https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/js/locket_photobooth.js??v=20261211_05, requires-body=true, max-size=-1, timeout=60
 
 [Host]
 firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
