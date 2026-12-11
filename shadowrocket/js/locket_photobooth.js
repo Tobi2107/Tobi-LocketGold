@@ -1,67 +1,75 @@
+// Locket_VIP.module:
+// locket_pb_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=5242880,script-path=https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/js/locket_photobooth.js?v=20261211_08
 (function () {
-    if (typeof $response === "undefined") {
+    const FALLBACK = "https://raw.githubusercontent.com/Tobi2107/Tobi-LocketGold/main/shadowrocket/assets/locket_gold.jpg";
+    const headers = {
+        "Content-Type": "application/json; charset=utf-8",
+        "Access-Control-Allow-Origin": "*"
+    };
+
+    function extractPhotoUrl(raw) {
+        if (!raw || typeof raw !== "string") return "";
         try {
-            if (!$request) return $done({});
-
-            let rawBody = $request.body || "";
-            let photoUrl = "";
-
-            try {
-                const root = JSON.parse(rawBody);
-                const dataMap = (root && typeof root.data === "object" && root.data !== null) ? root.data : root;
-                const keys = ["imageUrl", "image_url", "inputUrl", "input_url", "url", "downloadUrl", "download_url"];
-                for (let i = 0; i < keys.length; i++) {
-                    if (typeof dataMap[keys[i]] === "string" && dataMap[keys[i]] !== "") {
-                        photoUrl = dataMap[keys[i]];
-                        break;
-                    }
-                }
-            } catch (e) {}
-
-            if (!photoUrl && typeof rawBody === "string") {
-                const m = rawBody.match(/https?:\/\/[^\s"'<>\\]+\.(jpg|jpeg|png|webp)[^\s"'<>\\]*/i) ||
-                          rawBody.match(/https?:\/\/firebasestorage\.googleapis\.com\/[^\s"'<>\\]+/i) ||
-                          rawBody.match(/https?:\/\/[^\s"'<>\\]*locket[^\s"'<>\\]*/i);
-                if (m) {
-                    photoUrl = m[0].replace(/\\u0026/g, "&").replace(/\\/g, "");
-                }
+            const root = JSON.parse(raw);
+            const src = (root && typeof root.data === "object" && root.data !== null) ? root.data : root;
+            const keys = ["imageUrl", "image_url", "inputUrl", "input_url", "photoUrl", "photo_url", "url", "downloadUrl"];
+            for (let i = 0; i < keys.length; i++) {
+                const v = src[keys[i]];
+                if (typeof v === "string" && v.indexOf("http") === 0) return v;
             }
-
-            const fallbackUrl = photoUrl || "https://locketgold.giahungltv07.workers.dev/assets/locket_gold.jpg";
-            const mockBody = JSON.stringify({
-                result: {
-                    outputUrl: fallbackUrl,
-                    output_url: fallbackUrl,
-                    url: fallbackUrl,
-                    imageUrl: fallbackUrl,
-                    image_url: fallbackUrl,
-                    status: 200,
-                    is_gold: true,
-                    unlocked: true,
-                    is_locked: false,
-                    requires_gold: false,
-                    data: {
-                        outputUrl: fallbackUrl,
-                        output_url: fallbackUrl,
-                        url: fallbackUrl,
-                        imageUrl: fallbackUrl,
-                        image_url: fallbackUrl
-                    }
-                }
-            });
-
-            return $done({
-                response: {
-                    status: 200,
-                    headers: {
-                        "Content-Type": "application/json; charset=utf-8",
-                        "Access-Control-Allow-Origin": "*"
-                    },
-                    body: mockBody
-                }
-            });
         } catch (e) {}
+        const m = raw.match(/https?:\/\/firebasestorage\.googleapis\.com\/[^\s"'<>\\]+/i) ||
+                  raw.match(/https?:\/\/[^\s"'<>\\]+\.(?:jpg|jpeg|png|webp)[^\s"'<>\\]*/i);
+        return m ? m[0].replace(/\\u0026/g, "&").replace(/\\/g, "") : "";
     }
 
-    return $done({});
+    function makeResponse(targetUrl) {
+        return JSON.stringify({
+            status: 200,
+            outputUrl: targetUrl,
+            output_url: targetUrl,
+            url: targetUrl,
+            imageUrl: targetUrl,
+            image_url: targetUrl,
+            result: {
+                status: 200,
+                outputUrl: targetUrl,
+                output_url: targetUrl,
+                url: targetUrl,
+                imageUrl: targetUrl,
+                image_url: targetUrl,
+                is_gold: true,
+                unlocked: true,
+                requires_gold: false,
+                data: {
+                    outputUrl: targetUrl,
+                    output_url: targetUrl,
+                    url: targetUrl,
+                    imageUrl: targetUrl,
+                    image_url: targetUrl
+                }
+            }
+        });
+    }
+
+    if (typeof $response === "undefined" && typeof $request !== "undefined") {
+        const bodyStr = typeof $request.body === "string" ? $request.body : "";
+        const ct = ($request.headers && ($request.headers["Content-Type"] || $request.headers["content-type"])) || "";
+        const extracted = extractPhotoUrl(bodyStr);
+        console.log("[OPTIC-PB] ct=" + ct + " len=" + bodyStr.length + " head=" + bodyStr.slice(0, 180) + " url=" + (extracted || "NONE"));
+        return $done({
+            response: {
+                status: 200,
+                headers: headers,
+                body: makeResponse(extracted || FALLBACK)
+            }
+        });
+    }
+
+    const extracted = extractPhotoUrl(typeof $request !== "undefined" ? $request.body : "");
+    return $done({
+        status: 200,
+        headers: headers,
+        body: makeResponse(extracted || FALLBACK)
+    });
 })();
